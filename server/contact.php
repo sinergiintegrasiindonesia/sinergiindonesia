@@ -28,6 +28,67 @@ foreach ([
     if (is_readable($candidate)) { $cfg = require $candidate; break; }
 }
 
+// Rate limiting. The form has no login, so without this anyone can loop
+// requests and relay unlimited mail through the SMTP account — the usual way
+// a contact form gets an account suspended or a domain blacklisted.
+const RATE_WINDOW  = 3600;   // seconds
+const RATE_PER_IP  = 5;      // submissions per IP per window
+const RATE_GLOBAL  = 60;     // submissions from everyone per window
+
+/**
+ * Sliding-window counter kept in a private temp directory. No database.
+ *
+ * Returns the number of seconds to wait, or null when the request is allowed.
+ * Deliberately fails OPEN: if the directory is not writable we let the message
+ * through rather than silently blocking real enquiries.
+ */
+function rate_limit_retry_after(string $ip): ?int
+{
+    $dir = sys_get_temp_dir() . '/sii-contact-rl';
+    if (!is_dir($dir) && !@mkdir($dir, 0700, true) && !is_dir($dir)) { return null; }
+    if (!is_writable($dir)) { return null; }
+
+    $now = time();
+
+    // Occasionally sweep stale counters so the directory cannot grow forever
+    if (random_int(1, 50) === 1) {
+        foreach ((glob($dir . '/*.txt') ?: []) as $old) {
+            if (@filemtime($old) < $now - (2 * RATE_WINDOW)) { @unlink($old); }
+        }
+    }
+
+    $bump = static function (string $file, int $max) use ($now): ?int {
+        $fp = @fopen($file, 'c+');
+        if (!$fp) { return null; }
+        try {
+            if (!flock($fp, LOCK_EX)) { return null; }
+            $raw  = stream_get_contents($fp) ?: '';
+            $hits = array_values(array_filter(
+                array_map('intval', array_filter(explode(',', $raw), 'strlen')),
+                static fn(int $t): bool => $t > $now - RATE_WINDOW
+            ));
+            if (count($hits) >= $max) {
+                return max(1, ($hits[0] + RATE_WINDOW) - $now);
+            }
+            $hits[] = $now;
+            ftruncate($fp, 0);
+            rewind($fp);
+            fwrite($fp, implode(',', $hits));
+            return null;
+        } finally {
+            flock($fp, LOCK_UN);
+            fclose($fp);
+        }
+    };
+
+    // The browser posts straight to this host, so REMOTE_ADDR is the real
+    // client. X-Forwarded-For is attacker-controlled here and is not trusted.
+    $retry = $bump($dir . '/ip-' . hash('sha256', $ip) . '.txt', RATE_PER_IP);
+    if ($retry !== null) { return $retry; }
+
+    return $bump($dir . '/global.txt', RATE_GLOBAL);
+}
+
 const ALLOWED_ORIGINS = [
     'https://www.sinergiindonesia.com',
     'https://sinergiindonesia.com',
@@ -58,6 +119,18 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
     http_response_code(405);
     header('Allow: POST, OPTIONS');
     exit(json_encode(['error' => 'Method not allowed']));
+}
+
+$retryAfter = rate_limit_retry_after($_SERVER['REMOTE_ADDR'] ?? '0.0.0.0');
+if ($retryAfter !== null) {
+    $mins = (int)ceil($retryAfter / 60);
+    error_log('contact.php: rate limited ' . ($_SERVER['REMOTE_ADDR'] ?? '?'));
+    http_response_code(429);
+    header('Retry-After: ' . $retryAfter);
+    exit(json_encode(['error' =>
+        'Too many messages from this connection. Please try again in '
+        . $mins . ' minute' . ($mins === 1 ? '' : 's')
+        . ', or email ' . $fallbackTo . ' directly.']));
 }
 
 // ------------------------------------------------------------- validate --
