@@ -37,6 +37,45 @@
   var year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
 
+  /* ---- Product catalogue filter ----
+     The category menu shows one pillar at a time. Cards are hidden with the
+     `hidden` attribute rather than a class, so a filtered-out card is removed
+     from the accessibility tree too, not just painted away. */
+  var grid = document.getElementById('prod-grid');
+  var menu = document.querySelector('.cat-menu');
+
+  if (grid && menu) {
+    var cards = Array.prototype.slice.call(grid.querySelectorAll('.prod'));
+    var count = document.getElementById('prod-count');
+
+    function applyFilter(want) {
+      var shown = 0;
+
+      cards.forEach(function (card) {
+        var match = want === 'all' || card.getAttribute('data-cat') === want;
+        card.hidden = !match;
+        if (match) shown++;
+      });
+
+      menu.querySelectorAll('.cat-menu__btn').forEach(function (btn) {
+        btn.setAttribute('aria-pressed', String(btn.getAttribute('data-filter') === want));
+      });
+
+      if (count) {
+        count.textContent = want === 'all'
+          ? 'Showing all ' + shown + ' products'
+          : 'Showing ' + shown + ' product' + (shown === 1 ? '' : 's') + ' in this category';
+      }
+    }
+
+    menu.addEventListener('click', function (e) {
+      var btn = e.target.closest('.cat-menu__btn');
+      if (btn) applyFilter(btn.getAttribute('data-filter'));
+    });
+
+    applyFilter('all');
+  }
+
   /* ---- Contact form ---- */
   var form = document.getElementById('contact-form');
   if (!form) return;

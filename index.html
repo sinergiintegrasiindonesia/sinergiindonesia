@@ -53,7 +53,13 @@
   "areaServed": { "@type": "Country", "name": "Indonesia" },
   "knowsAbout": [
     "IT Consulting", "Privileged Access Management", "JumpServer",
-    "IT Equipment Provisioning", "Software Licensing", "Technical Support"
+    "IT Equipment Provisioning", "Software Licensing", "Technical Support",
+    "Cybersecurity", "Network Security", "Next Generation Firewall",
+    "Web Application Firewall", "Network Detection and Response",
+    "Endpoint Detection and Response", "Mobile Threat Defense",
+    "Data Loss Prevention", "Data Classification", "Database Security",
+    "Application Security", "Zero Trust Network Access", "SIEM",
+    "Threat Intelligence", "Penetration Testing", "OT Security", "SCADA Security"
   ],
   "hasOfferCatalog": {
     "@type": "OfferCatalog",
@@ -63,7 +69,8 @@
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Software & Application Development" } },
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "IT Equipment Provisioning" } },
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Software Licensing & Subscriptions" } },
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Technical Support" } }
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Technical Support" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Cybersecurity Products & Implementation" } }
     ]
   }
 }
@@ -304,10 +311,204 @@
 
 
   <!-- ============ PRODUCT: JUMPSERVER ============ -->
-  <section class="section" id="products">
+  <!-- ============ PRODUCT CATALOGUE ============ -->
+  <section class="section section--tint" id="products">
+    <div class="wrap">
+      <div class="center" style="margin-bottom:2.2rem">
+        <span class="badge">Product Portfolio</span>
+        <h2>Security products we supply</h2>
+        <p class="lede" style="margin-inline:auto">
+          Twenty-six product lines across seven security pillars, from best-in-class
+          global vendors — supplied, deployed, licensed and supported by our team.
+          Pick a category to narrow the list.
+        </p>
+      </div>
+
+      <div class="cat-menu" role="group" aria-label="Filter products by category">
+        <button type="button" class="cat-menu__btn" data-filter="all" aria-pressed="true">All products</button>
+        <button type="button" class="cat-menu__btn" data-filter="network" aria-pressed="false">Network &amp; Infrastructure <i>5</i></button>
+        <button type="button" class="cat-menu__btn" data-filter="endpoint" aria-pressed="false">Endpoint &amp; Mobile <i>5</i></button>
+        <button type="button" class="cat-menu__btn" data-filter="data" aria-pressed="false">Data Protection <i>4</i></button>
+        <button type="button" class="cat-menu__btn" data-filter="appsec" aria-pressed="false">Application Security <i>3</i></button>
+        <button type="button" class="cat-menu__btn" data-filter="identity" aria-pressed="false">Identity &amp; Access <i>2</i></button>
+        <button type="button" class="cat-menu__btn" data-filter="soc" aria-pressed="false">SOC Tools <i>5</i></button>
+        <button type="button" class="cat-menu__btn" data-filter="ot" aria-pressed="false">OT &amp; SCADA <i>2</i></button>
+      </div>
+
+      <p class="cat-count" id="prod-count" role="status" aria-live="polite"></p>
+
+      <div class="prod-grid" id="prod-grid">
+        <article class="prod" data-cat="network">
+          <span class="prod__cat">Network &amp; Infrastructure</span>
+          <h3>Network Detection &amp; Response</h3>
+          <p>Detects and responds to abnormal activity across network traffic.</p>
+          <div class="prod__vendors"><span>Darktrace</span></div>
+        </article>
+        <article class="prod" data-cat="network">
+          <span class="prod__cat">Network &amp; Infrastructure</span>
+          <h3>Web Application Firewall, Load Balancer &amp; Anti-DDoS</h3>
+          <p>Protects applications from attacks and keeps services available under load.</p>
+          <div class="prod__vendors"><span>Radware</span></div>
+        </article>
+        <article class="prod" data-cat="network">
+          <span class="prod__cat">Network &amp; Infrastructure</span>
+          <h3>Next Generation Firewall</h3>
+          <p>Perimeter security with application-aware traffic control.</p>
+          <div class="prod__vendors"><span>Hillstone Networks</span></div>
+        </article>
+        <article class="prod" data-cat="network">
+          <span class="prod__cat">Network &amp; Infrastructure</span>
+          <h3>DNS, DHCP &amp; IPAM Security</h3>
+          <p>Secures and manages the core network services everything else relies on.</p>
+          <div class="prod__vendors"><span>EfficientIP</span></div>
+        </article>
+        <article class="prod" data-cat="network">
+          <span class="prod__cat">Network &amp; Infrastructure</span>
+          <h3>Web Application Firewall &amp; Cloud Security</h3>
+          <p>Protects web traffic and identifies cloud security risks.</p>
+          <div class="prod__vendors"><span>Axiler</span></div>
+        </article>
+        <article class="prod" data-cat="endpoint">
+          <span class="prod__cat">Endpoint &amp; Mobile</span>
+          <h3>EDR / XDR</h3>
+          <p>Detects and responds to malicious activity across endpoints, with telemetry correlated estate-wide.</p>
+          <div class="prod__vendors"><span>Kaspersky</span></div>
+        </article>
+        <article class="prod" data-cat="endpoint">
+          <span class="prod__cat">Endpoint &amp; Mobile</span>
+          <h3>File Integrity Monitoring</h3>
+          <p>Tracks changes to critical files and configurations.</p>
+          <div class="prod__vendors"><span>Fortra Tripwire</span></div>
+        </article>
+        <article class="prod" data-cat="endpoint">
+          <span class="prod__cat">Endpoint &amp; Mobile</span>
+          <h3>Mobile Threat Defense</h3>
+          <p>Protects mobile devices from app, network and device threats.</p>
+          <div class="prod__vendors"><span>Zimperium</span></div>
+        </article>
+        <article class="prod" data-cat="endpoint">
+          <span class="prod__cat">Endpoint &amp; Mobile</span>
+          <h3>Patch &amp; Asset Management</h3>
+          <p>Keeps endpoints visible, inventoried and up to date.</p>
+          <div class="prod__vendors"><span>Tanium</span></div>
+        </article>
+        <article class="prod" data-cat="endpoint">
+          <span class="prod__cat">Endpoint &amp; Mobile</span>
+          <h3>Multi-Factor Authentication</h3>
+          <p>Secures user access through multi-factor authentication and biometric verification.</p>
+          <div class="prod__vendors"><span>RaonSecure</span></div>
+        </article>
+        <article class="prod" data-cat="data">
+          <span class="prod__cat">Data Protection</span>
+          <h3>Data Classification</h3>
+          <p>Identifies and labels data according to its sensitivity.</p>
+          <div class="prod__vendors"><span>Fortra Data Classification Suite</span></div>
+        </article>
+        <article class="prod" data-cat="data">
+          <span class="prod__cat">Data Protection</span>
+          <h3>Data Loss Prevention</h3>
+          <p>Prevents sensitive data from leaving the organisation.</p>
+          <div class="prod__vendors"><span>Digital Guardian</span></div>
+        </article>
+        <article class="prod" data-cat="data">
+          <span class="prod__cat">Data Protection</span>
+          <h3>Digital Rights Management</h3>
+          <p>Controls who can access and share protected files, wherever they travel.</p>
+          <div class="prod__vendors"><span>Fortra Vera</span></div>
+        </article>
+        <article class="prod" data-cat="data">
+          <span class="prod__cat">Data Protection</span>
+          <h3>Database Security</h3>
+          <p>Protects sensitive data stored in databases.</p>
+          <div class="prod__vendors"><span>SecuPi</span></div>
+        </article>
+        <article class="prod" data-cat="appsec">
+          <span class="prod__cat">Application Security</span>
+          <h3>Mobile Application Protection</h3>
+          <p>Protects mobile applications from attack and tampering while they run.</p>
+          <div class="prod__vendors"><span>Zimperium</span></div>
+        </article>
+        <article class="prod" data-cat="appsec">
+          <span class="prod__cat">Application Security</span>
+          <h3>Mobile &amp; Desktop Application Protection</h3>
+          <p>Hardens applications on mobile and desktop against reverse engineering and tampering.</p>
+          <div class="prod__vendors"><span>Digital.ai</span></div>
+        </article>
+        <article class="prod" data-cat="appsec">
+          <span class="prod__cat">Application Security</span>
+          <h3>Application Security Testing &amp; Protection</h3>
+          <p>Identifies, prioritises and helps remediate vulnerabilities across applications, APIs and cloud environments.</p>
+          <div class="prod__vendors"><span>Axiler</span></div>
+        </article>
+        <article class="prod" data-cat="identity">
+          <span class="prod__cat">Identity &amp; Access</span>
+          <h3>Privileged Access Management</h3>
+          <p>Secures and monitors access to privileged accounts and systems.</p>
+          <div class="prod__vendors"><span>Segura</span><a href="#jumpserver">JumpServer &rarr;</a></div>
+        </article>
+        <article class="prod" data-cat="identity">
+          <span class="prod__cat">Identity &amp; Access</span>
+          <h3>Zero Trust Network Access</h3>
+          <p>Grants application access based on identity and trust, not network location.</p>
+          <div class="prod__vendors"><span>Fortra ZTNA</span></div>
+        </article>
+        <article class="prod" data-cat="soc">
+          <span class="prod__cat">SOC Tools</span>
+          <h3>SIEM</h3>
+          <p>Collects, correlates and analyses security events from across the estate.</p>
+          <div class="prod__vendors"><span>Kaspersky KUMA</span><span>Graylog</span></div>
+        </article>
+        <article class="prod" data-cat="soc">
+          <span class="prod__cat">SOC Tools</span>
+          <h3>Threat Intelligence</h3>
+          <p>Up-to-date insight into threats, actors and indicators of compromise.</p>
+          <div class="prod__vendors"><span>Kaspersky</span></div>
+        </article>
+        <article class="prod" data-cat="soc">
+          <span class="prod__cat">SOC Tools</span>
+          <h3>Digital Risk Protection</h3>
+          <p>Monitors for phishing, impersonation and brand abuse beyond the perimeter.</p>
+          <div class="prod__vendors"><span>Fortra PhishLabs</span></div>
+        </article>
+        <article class="prod" data-cat="soc">
+          <span class="prod__cat">SOC Tools</span>
+          <h3>Penetration Testing Tools</h3>
+          <p>Validates defences by safely testing for exploitable weaknesses.</p>
+          <div class="prod__vendors"><span>Fortra Core Impact</span></div>
+        </article>
+        <article class="prod" data-cat="soc">
+          <span class="prod__cat">SOC Tools</span>
+          <h3>Adversary Simulation</h3>
+          <p>Red-team tooling that emulates the tactics of real-world attackers.</p>
+          <div class="prod__vendors"><span>Cobalt Strike</span><span>Outflank</span></div>
+        </article>
+        <article class="prod" data-cat="ot">
+          <span class="prod__cat">OT &amp; SCADA</span>
+          <h3>OT Cybersecurity</h3>
+          <p>Protects industrial control systems and operational networks.</p>
+          <div class="prod__vendors"><span>Kaspersky Industrial CyberSecurity</span></div>
+        </article>
+        <article class="prod" data-cat="ot">
+          <span class="prod__cat">OT &amp; SCADA</span>
+          <h3>OT Threat Detection &amp; Response</h3>
+          <p>Detects and responds to threats across industrial environments.</p>
+          <div class="prod__vendors"><span>Darktrace</span></div>
+        </article>
+      </div>
+
+      <p class="vendor-note" style="margin-top:1.8rem">
+        Product names and logos are trademarks of their respective owners. Availability
+        and licensing terms vary by vendor and territory — <a href="#contact">talk to us</a>
+        about the products relevant to your environment.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ FEATURED PRODUCT: JUMPSERVER ============ -->
+  <section class="section" id="jumpserver">
     <div class="wrap">
       <div class="center" style="margin-bottom:2.6rem">
-        <span class="badge">Products</span>
+        <span class="badge">Featured Product</span>
         <h2>Privileged access, under control</h2>
         <p class="lede">
           We supply, deploy, and support JumpServer — the open-source Privileged

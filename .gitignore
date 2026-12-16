@@ -10,3 +10,5 @@ build/
 
 # Real SMTP credentials — the sample template is tracked, the real one never is
 smtp-config.php
+# Local preview config for the Claude Code browser pane
+.claude/

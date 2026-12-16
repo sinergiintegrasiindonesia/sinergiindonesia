@@ -466,3 +466,110 @@ p { margin: 0 0 1em; }
 @media (max-width: 900px) {
   .product { grid-template-columns: 1fr; }
 }
+
+/* ---------------------------------------------------------- product catalogue
+   Seven security pillars from the vendor portfolio, filtered by the category
+   menu. Cards carry data-cat; main.js toggles [hidden] on the ones that do
+   not match. Without JS every card stays visible, which is the right default. */
+
+.cat-menu {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .5rem;
+  margin: 0 0 1.1rem;
+}
+
+.cat-menu__btn {
+  font: inherit;
+  font-size: .85rem;
+  font-weight: 600;
+  color: var(--ink-mid);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: .5rem .95rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  transition: background .15s, border-color .15s, color .15s;
+}
+
+.cat-menu__btn i { font-style: normal; font-size: .72rem; color: var(--ink-soft); }
+.cat-menu__btn:hover { border-color: #cfd8e0; color: var(--ink); }
+
+.cat-menu__btn[aria-pressed="true"] {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fff;
+}
+.cat-menu__btn[aria-pressed="true"] i { color: rgba(255, 255, 255, .8); }
+
+.cat-count {
+  text-align: center;
+  font-size: .82rem;
+  color: var(--ink-soft);
+  margin: 0 0 1.6rem;
+  min-height: 1.2em;
+}
+
+.prod-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(272px, 1fr)); gap: 1.1rem; }
+
+.prod {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.3rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-sm);
+  transition: border-color .18s, box-shadow .18s, transform .18s;
+}
+.prod:hover { border-color: #d3dbe3; box-shadow: var(--shadow-md); transform: translateY(-3px); }
+
+/* display:flex above outranks the UA sheet's [hidden] rule, so restate it. */
+.prod[hidden] { display: none; }
+
+.prod__cat {
+  font-size: .68rem;
+  font-weight: 750;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--green-dark);
+}
+.prod[data-cat="network"]  .prod__cat { color: var(--blue); }
+.prod[data-cat="endpoint"] .prod__cat { color: var(--green-dark); }
+.prod[data-cat="data"]     .prod__cat { color: var(--violet); }
+.prod[data-cat="appsec"]   .prod__cat { color: var(--teal); }
+.prod[data-cat="identity"] .prod__cat { color: var(--amber); }
+.prod[data-cat="soc"]      .prod__cat { color: var(--red); }
+.prod[data-cat="ot"]       .prod__cat { color: var(--ink-mid); }
+
+.prod h3 { font-size: 1rem; margin: .5rem 0 .4rem; }
+.prod p { font-size: .88rem; margin: 0 0 1rem; line-height: 1.55; }
+
+.prod__vendors { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: auto; }
+.prod__vendors span,
+.prod__vendors a {
+  font-size: .76rem;
+  font-weight: 600;
+  color: var(--ink);
+  background: #f4f6f8;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: .22rem .55rem;
+  line-height: 1.4;
+}
+.prod__vendors a { color: var(--green-deep); text-decoration: none; }
+.prod__vendors a:hover { background: var(--green-light); border-color: #bfe8cd; text-decoration: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .prod, .cat-menu__btn { transition: none; }
+  .prod:hover { transform: none; }
+}
+
+@media (max-width: 560px) {
+  .cat-menu { gap: .4rem; }
+  .cat-menu__btn { font-size: .8rem; padding: .45rem .8rem; }
+}
