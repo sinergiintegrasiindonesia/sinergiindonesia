@@ -401,7 +401,7 @@ p { margin: 0 0 1em; }
   display: flex; align-items: center; flex: none;
   gap: clamp(2.75rem, 7vw, 5.5rem);
   padding-right: clamp(2.75rem, 7vw, 5.5rem);
-  animation: logoslide 30s linear infinite;
+  animation: logoslide 64s linear infinite;
 }
 .logobar__track img {
   height: clamp(26px, 3.4vw, 36px); width: auto; flex: none;
@@ -410,9 +410,17 @@ p { margin: 0 0 1em; }
 .logobar:hover .logobar__track { animation-play-state: paused; }
 .logobar__track img:hover { opacity: 1; transform: scale(1.04); }
 @keyframes logoslide { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+/* Standing still, the strip becomes a wrapped grid. The second track exists
+   only to make the loop seamless, so drop it rather than show every logo twice. */
 @media (prefers-reduced-motion: reduce) {
-  .logobar__track { animation: none; }
-  .logobar__viewport { justify-content: center; flex-wrap: wrap; }
+  .logobar__viewport { overflow: visible; -webkit-mask-image: none; mask-image: none; }
+  .logobar__track {
+    animation: none; flex-wrap: wrap; justify-content: center;
+    gap: 1.6rem 2.5rem; padding-right: 0;
+    flex: 1 1 auto;   /* the base rule's flex:none would keep it one long row */
+    min-width: 0;     /* and a flex item's auto minimum would stop it shrinking */
+  }
+  .logobar__track[aria-hidden="true"] { display: none; }
 }
 
 /* ---------- Product section ---------- */
